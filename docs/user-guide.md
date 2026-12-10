@@ -4,6 +4,8 @@ How to operate LIGHT: looks, layers, cues, effects, and the controls that matter
 
 ## Getting started
 
+LIGHT runs on macOS 12.3 (Monterey) or later: that is the first macOS whose built-in WebKit runs its interface, so an older Mac refuses to open it rather than showing an empty window. Tablets and phones joining a show need iPadOS or iOS 15.4 or later.
+
 A rig needs five things set up before it lights, and LIGHT walks you through
 them. The steps appear by themselves on a show with no fixtures — which is what
 **New project** gives you — and **Settings ▸ Help ▸ show the setup steps** brings them back. Each
@@ -60,6 +62,8 @@ patched, grouped and staged. Fire some pads and look around.
 **Column = cue.** Firing a column fires every layer's pad in that column and *clears* layers whose pad is empty — so a column fully describes the stage. Momentary **flash** looks are skipped by cues on purpose: a cue can never latch a blinder on.
 
 **Flash looks** are momentary: active only while the mouse button or mapped MIDI note is held. If the client holding a flash look disconnects entirely, the engine releases it automatically.
+
+A flash takes its row while it is held, and letting go leaves that row empty: it does not bring back the look it replaced. So give hits a row of their own, above the wash, rather than a pad beside it. **Duplicate as a flash** on a pad's menu does this for you: it puts a flash copy on the top row, and the wash underneath keeps playing through every hit.
 
 **Reading a pad.** The block above the name is a miniature of the rig: one mark
 per group the look touches, left to right in stage order, in the colour that
@@ -344,8 +348,22 @@ edit made on another song leaves you on the song you are on. History belongs
 to the loaded project: switching projects clears it.
 
 **Projects.** The project name in the top bar is a menu: switch between shows,
-`+ new project…`, or `save as…`. Files live beside the app's data; the app
-remembers which one you had open.
+`+ new project…`, or `save as…`. The × beside a show deletes it, after asking;
+the open show has none, so open another first. A deleted show leaves the menu
+but not the disk: its file and backups stay in the projects folder, renamed
+`.deleted`, and taking that ending off brings it back. Files live beside the
+app's data; the app remembers which one you had open. A show file copied into
+that folder by hand is renamed to a name the menu can open the next time the
+menu lists the shows.
+
+A show file that will not open (cut short by a crash mid-save, or written by
+something else) is set aside and its newest good backup opens in its place.
+It is listed under **damaged copies** at the foot of the menu, with when it
+was set aside. **Recover** reads it again and keeps everything that reads as a
+new show named "… (recovered)", leaving out only the parts that cannot be read
+(a fixture without a whole-number address, say). Nothing opens and nothing on
+stage changes. A file that is cut short cannot be recovered and stays where it
+is.
 
 **Fixtures table.** The first column is each fixture's number — what a plot, a
 console and the find box call it; an MVR brings it in, patching gives new
@@ -356,6 +374,19 @@ rows first — click, ⇧-click for a range, ⌘-click to toggle, or drag a box 
 any edit applies to the whole selection. The toolbar then offers
 `→ universe`, `⇢ re-address`, `⧉ duplicate`, `✕ delete`, and
 `⊕ group from N selected`.
+
+**A fixture on two DMX lines.** Some fixtures take a second line for their
+pixels, plugged in somewhere else. Each further line gets a row of its own
+under the fixture (**line 2**), with its own universe and address. An MVR
+brings these in where the plot patched them; a line nobody has moved follows
+the line before it. The Output view names a line's channels as
+"… · line 2".
+
+**Renaming a profile, or changing its form.** The manufacturer, model and mode
+in **Profiles**, and the form in the Inspector (a bar drawn as a panel, say),
+belong to the show, not to the file the profile came from. Importing the file
+again, or an update that rebuilds every profile, keeps them. Typing the file's
+own name back puts it back to the file's.
 
 **Freeze.** `freeze` in the top bar holds the rig on the frame it is showing while
 the show carries on underneath, so a look can be edited with the rig up without
@@ -408,7 +439,10 @@ answers ArtPoll as a controller and lists the universes it takes in on, so a
 console that sends only to the nodes it has found (a grandMA in its automatic
 mode) finds LIGHT by itself; the button reads `waiting` until frames arrive and `live`
 while they do. What arrived is
-dropped 2.5 s after the console goes quiet, and blackout still wins.
+dropped 2.5 s after the console goes quiet, and blackout still wins. If
+another Art-Net app on the same computer also has port 6454 open, a console
+that sends to this computer's address alone reaches only one of the two apps;
+a broadcasting console reaches both.
 
 **Ableton Link.** `link` in the top bar joins a Link session (native engine
 only) and shows the peer count. Tapping tempo in LIGHT leads the session.
@@ -632,6 +666,17 @@ hold it. Rig view ▸ Stage ▸ size sets it instead: width across, depth toward
 the audience, height to the grid, in metres, centred on the plan's origin. A
 set stage is drawn as typed, outlined on the plan with its size in the corner;
 `auto` goes back to fitting.
+
+**The venue from an MVR.** An MVR that carries the room — stage decks, truss,
+legs, screens and set pieces, as 3DS or glTF shapes — brings it in with the
+fixtures, and both 3D views and the stage window draw it around the rig. Beams
+stop on its decks and screens, and figures stand on its decks. The 3D view's
+`view` menu has `venue` to hide and show it; in the stage window it is **V**.
+Rig view ▸ Stage names the venue and has `remove venue`. Objects whose shape is
+only in a GDTF file, or in a file the MVR does not carry, are not drawn, and the
+import line says how many. The shapes are kept beside your shows, not inside
+the show file: a show copied to another computer without them says `not on
+this machine`, and importing the MVR there again brings them back.
 
 **On a tablet.** The console notices a fingertip and switches to touch sizing:
 every control is at least 24px, the pad's name strip is big enough to select a
