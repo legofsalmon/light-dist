@@ -678,6 +678,18 @@ import line says how many. The shapes are kept beside your shows, not inside
 the show file: a show copied to another computer without them says `not on
 this machine`, and importing the MVR there again brings them back.
 
+**A venue from your company's library.** Rig view ▸ Stage has `connect a venue
+library…`. Paste the private link a director makes in Session Hire, under
+Admin ▸ Connections ▸ Venues in other apps. LIGHT remembers it on this machine
+and never puts it in a show. Then `choose a venue…` lists every venue there with
+a 3D plan, and picking one draws it round the rig: walls and the stage standing
+up, the rest of the drawing flat on the floor. It takes the place of the venue
+that was there, leaves the fixtures alone, and undo takes it back out.
+
+A drawing's middle is seldom where the stage is, so `its middle` moves it:
+across, toward the audience, up or down, and turned. Set the numbers, then
+`move it`. The library needs the internet; a venue already in the show does not.
+
 **On a tablet.** The console notices a fingertip and switches to touch sizing:
 every control is at least 24px, the pad's name strip is big enough to select a
 look without firing it, and the song chips show their × and ‹ › all the time.
