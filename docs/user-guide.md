@@ -669,14 +669,18 @@ set stage is drawn as typed, outlined on the plan with its size in the corner;
 
 **The venue from an MVR.** An MVR that carries the room — stage decks, truss,
 legs, screens and set pieces, as 3DS or glTF shapes — brings it in with the
-fixtures, and both 3D views and the stage window draw it around the rig. Beams
-stop on its decks and screens, and figures stand on its decks. The 3D view's
-`view` menu has `venue` to hide and show it; in the stage window it is **V**.
+fixtures, and both 3D views and the stage window draw it around the rig. The 2D
+plan and front draw it in lines, under everything you can move. Beams stop on its
+decks and screens, and figures stand on its decks. The stage's `view` menu and
+the Rig plan have `venue` to hide and show it; in the stage window it is **V**.
+With it hidden the plan closes in on the rig, for placing fixtures.
 Rig view ▸ Stage names the venue and has `remove venue`. Objects whose shape is
 only in a GDTF file, or in a file the MVR does not carry, are not drawn, and the
 import line says how many. The shapes are kept beside your shows, not inside
 the show file: a show copied to another computer without them says `not on
-this machine`, and importing the MVR there again brings them back.
+this machine`, and importing the MVR there again brings them back. One that no
+show, backup or deleted show has named for a month is cleared out when LIGHT
+starts.
 
 **A venue from your company's library.** Rig view ▸ Stage has `connect a venue
 library…`. Paste the private link a director makes in Session Hire, under
@@ -688,7 +692,7 @@ that was there, leaves the fixtures alone, and undo takes it back out.
 
 A drawing's middle is seldom where the stage is, so `its middle` moves it:
 across, toward the audience, up or down, and turned. Set the numbers, then
-`move it`. The library needs the internet; a venue already in the show does not.
+`move it`, and check it against the metre grid on the plan. The library needs the internet; a venue already in the show does not.
 
 **On a tablet.** The console notices a fingertip and switches to touch sizing:
 every control is at least 24px, the pad's name strip is big enough to select a
